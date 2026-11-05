@@ -5,12 +5,6 @@ import Expr.*
 
 trait ExprParser[Result] extends JavaTokenParsers:
 
-  /**
-   * Enable missing typesafe equality for `~`.
-   * TODO remove once the combinator parser library provides this.
-   */
-  given [A, B](using CanEqual[A, A], CanEqual[B, B]): CanEqual[A ~ B, A ~ B] = CanEqual.derived
-
   /** expr ::= term { { "+" | "-" } term }* */
   def expr: Parser[Result] = term ~! opt(("+" | "-") ~ term) ^^ onExpr
 
