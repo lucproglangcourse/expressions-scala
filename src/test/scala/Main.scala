@@ -1,8 +1,5 @@
 package edu.luc.cs.laufer.cs371.expressions
 
-import util.{ Success, Failure }
-import org.scalatest.funsuite.AnyFunSuite
-
 import behaviors.*
 import TestFixtures.*
 
@@ -20,12 +17,20 @@ object Main:
 
 end Main
 
-class Test extends AnyFunSuite:
-  test("evaluate(p)") { assert(evaluate(complex1).get == -1) }
-  test("size(p)") { assert(size(complex1) == 9) }
-  test("height(p)") { assert(height(complex1) == 4) }
-  test("evaluate(q)") { assert(evaluate(complex2).get == 0) }
-  test("size(q)") { assert(size(complex2) == 10) }
-  test("height(q)") { assert(height(complex2) == 5) }
-  test("evaluate(bad)") { assert(evaluate(bad).isFailure) }
+/** Checks expression evaluation and structural measurements. */
+class Test extends munit.FunSuite:
+  test("evaluate(p)"):
+    assert(evaluate(complex1).get == -1)
+  test("size(p)"):
+    assert(size(complex1) == 9)
+  test("height(p)"):
+    assert(height(complex1) == 4)
+  test("evaluate(q)"):
+    assert(evaluate(complex2).get == 0)
+  test("size(q)"):
+    assert(size(complex2) == 10)
+  test("height(q)"):
+    assert(height(complex2) == 5)
+  test("evaluate(bad)"):
+    assert(evaluate(bad).isFailure)
 end Test
