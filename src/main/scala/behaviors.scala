@@ -29,7 +29,7 @@ object behaviors:
   def height(e: Expr): Int = e match
     case Constant(_) => 1
     case UMinus(r)   => 1 + height(r)
-    case Plus(l, r)  => 1 + math.max(height(l), height(r))  // 1 + Seq(l, r).map(height).max
+    case Plus(l, r)  => 1 + math.max(height(l), height(r)) // 1 + Seq(l, r).map(height).max
     case Minus(l, r) => 1 + math.max(height(l), height(r))
     case Times(l, r) => 1 + math.max(height(l), height(r))
     case Div(l, r)   => 1 + math.max(height(l), height(r))
@@ -40,6 +40,9 @@ object behaviors:
   def toJson(e: Expr): JValue = e match
     case Constant(c) => c
     case UMinus(r)   => e.productPrefix -> toJson(r)
-    case p           => p.productPrefix -> (0 until p.productArity).map(i => toJson(p.productElement(i).asInstanceOf[Expr]))
+    case p           =>
+      p.productPrefix -> (0 until p.productArity).map(i =>
+        toJson(p.productElement(i).asInstanceOf[Expr])
+      )
 
 end behaviors

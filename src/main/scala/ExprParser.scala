@@ -11,11 +11,11 @@ trait ExprParser[Result] extends JavaTokenParsers:
   def term: Parser[Result] = factor ~! opt(("*" | "/" | "%") ~ factor) ^^ onTerm
 
   /** factor ::= wholeNumber | "+" factor | "-" factor | "(" expr ")" */
-  def factor: Parser[Result] = 
+  def factor: Parser[Result] =
     wholeNumber ^^ onNumber
-    | "+" ~> factor ^^ onPlusFactor
-    | "-" ~> factor ^^ onMinusFactor
-    | "(" ~> expr <~ ")" ^^ onParenExpr
+      | "+" ~> factor ^^ onPlusFactor
+      | "-" ~> factor ^^ onMinusFactor
+      | "(" ~> expr <~ ")" ^^ onParenExpr
 
   def onExpr: Result ~ Option[String ~ Result] => Result
   def onTerm: Result ~ Option[String ~ Result] => Result
@@ -23,5 +23,5 @@ trait ExprParser[Result] extends JavaTokenParsers:
   def onPlusFactor: Result => Result
   def onMinusFactor: Result => Result
   def onParenExpr: Result => Result
-  
+
 end ExprParser

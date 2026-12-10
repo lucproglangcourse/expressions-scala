@@ -5,13 +5,13 @@ import Expr.*
 object ASTBuilder extends ExprParser[Expr]:
 
   override def onExpr: Expr ~ Option[String ~ Expr] => Expr =
-    case l ~ None => l
+    case l ~ None          => l
     case l ~ Some("+" ~ r) => Plus(l, r)
     case l ~ Some("-" ~ r) => Minus(l, r)
-    case _ ~ Some(op ~ _) => throw IllegalArgumentException(s"Unknown additive operator: $op")
+    case _ ~ Some(op ~ _)  => throw IllegalArgumentException(s"Unknown additive operator: $op")
 
   override def onTerm: Expr ~ Option[String ~ Expr] => Expr =
-    case l ~ None => l
+    case l ~ None          => l
     case l ~ Some("*" ~ r) => Times(l, r)
     case l ~ Some("/" ~ r) => Div(l, r)
     case l ~ Some("%" ~ r) => Mod(l, r)
