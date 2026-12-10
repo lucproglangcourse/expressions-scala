@@ -11,9 +11,8 @@ scalacOptions ++= Seq(
   "-Wvalue-discard",
   "-Wnonunit-statement",
   "-Yexplicit-nulls",
-  "-Wsafe-init",
-  "-Werror"
-)
+  "-Wsafe-init"
+) ++ Option.when(sys.env.contains("CI"))("-Werror")
 
 libraryDependencies ++= Seq(
   "org.scala-lang.modules" %% "scala-parser-combinators" % "2.5.0",
