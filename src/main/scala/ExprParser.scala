@@ -1,7 +1,6 @@
 package edu.luc.cs.laufer.cs371.expressions
 
 import scala.util.parsing.combinator.JavaTokenParsers
-import Expr.*
 
 trait ExprParser[Result] extends JavaTokenParsers:
 

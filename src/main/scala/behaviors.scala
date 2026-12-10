@@ -18,7 +18,7 @@ object behaviors:
   def evaluate(e: Expr): Try[Int] = Try(evaluateR(e))
 
   def size(e: Expr): Int = e match
-    case Constant(c) => 1
+    case Constant(_) => 1
     case UMinus(r)   => 1 + size(r)
     case Plus(l, r)  => 1 + size(l) + size(r) // 1 + Seq(l, r).map(size).sum
     case Minus(l, r) => 1 + size(l) + size(r)
@@ -27,7 +27,7 @@ object behaviors:
     case Mod(l, r)   => 1 + size(l) + size(r)
 
   def height(e: Expr): Int = e match
-    case Constant(c) => 1
+    case Constant(_) => 1
     case UMinus(r)   => 1 + height(r)
     case Plus(l, r)  => 1 + math.max(height(l), height(r))  // 1 + Seq(l, r).map(height).max
     case Minus(l, r) => 1 + math.max(height(l), height(r))
